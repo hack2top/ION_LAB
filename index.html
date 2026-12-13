@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="ION LAB — школьный научно-исследовательский проект об определении ионов в воде и почве и методах очистки.">
+<title>ION LAB — химия окружающей среды</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--bg:#07111f;--panel:#0d1b2d;--panel2:#10243a;--line:rgba(151,190,222,.14);--text:#eaf4ff;--muted:#91a8bf;--cyan:#52d9ed;--blue:#6e9cff;--green:#71e2b1;--amber:#ffc978;--shadow:0 24px 70px rgba(0,0,0,.28)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 85% 4%,rgba(35,105,160,.2),transparent 28%),radial-gradient(circle at 0% 35%,rgba(27,125,137,.12),transparent 26%),var(--bg);color:var(--text);font-family:Manrope,Arial,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}button,select{font:inherit}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}.topbar{position:sticky;top:0;z-index:20;background:rgba(7,17,31,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:11px;font:700 21px 'Space Grotesk',sans-serif;letter-spacing:.08em}.brand-mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),#3979db);display:grid;place-items:center;color:#061322;font-weight:900;box-shadow:0 0 28px #52d9ed55}.navlinks{display:flex;gap:25px;color:var(--muted);font-size:13px;font-weight:700}.navlinks a:hover{color:var(--cyan)}.nav-cta,.btn{border:0;border-radius:12px;padding:12px 18px;background:linear-gradient(110deg,#53d9ed,#6e9cff);color:#061322;font-weight:800;cursor:pointer;transition:.2s;box-shadow:0 10px 30px #52d9ed22}.nav-cta:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);padding:8px 12px;border-radius:10px}
+.hero{padding:92px 0 78px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:55px;min-height:610px}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.pulse{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 5px #71e2b122}.hero h1{font:700 clamp(43px,6vw,72px)/1.02 'Space Grotesk',sans-serif;letter-spacing:-.055em;margin:22px 0}.hero h1 span{background:linear-gradient(100deg,#eaf4ff 10%,#52d9ed 65%,#83a8ff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:16px;max-width:590px}.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.btn.secondary{background:transparent;border:1px solid var(--line);color:var(--text);box-shadow:none}.hero-note{display:flex;gap:18px;margin-top:36px;color:var(--muted);font-size:12px}.hero-note strong{display:block;color:var(--text);font-size:15px}.visual{position:relative;min-height:410px;display:grid;place-items:center}.orb{position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5fe6f477,transparent 33%),radial-gradient(circle at 65% 70%,#527dff55,transparent 45%);filter:blur(3px);box-shadow:0 0 100px #32b6d733}.lab-card{position:relative;width:min(100%,420px);padding:26px;border:1px solid #9dd9ef30;border-radius:25px;background:linear-gradient(145deg,#142c42dd,#0b1929ee);box-shadow:var(--shadow);transform:rotate(-2deg)}.lab-top{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;letter-spacing:.1em}.status{color:var(--green)}.molecule{height:210px;display:grid;place-items:center;position:relative}.molecule svg{width:100%;max-width:300px;overflow:visible}.lab-bottom{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.metric{background:#ffffff08;border:1px solid var(--line);padding:12px;border-radius:13px}.metric small{display:block;color:var(--muted);font-size:10px}.metric b{font:600 20px 'Space Grotesk';color:var(--cyan)}
+.section{padding:82px 0;border-top:1px solid var(--line)}.section-head{max-width:700px;margin-bottom:35px}.kicker{color:var(--cyan);font-size:11px;letter-spacing:.15em;font-weight:800;text-transform:uppercase}.section h2{font:700 clamp(30px,4vw,45px)/1.1 'Space Grotesk';letter-spacing:-.04em;margin:12px 0}.section-head p,.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:linear-gradient(145deg,#102238,#0b1929);border:1px solid var(--line);border-radius:19px;padding:24px;box-shadow:0 12px 40px #00000012}.card-icon{width:44px;height:44px;border-radius:14px;background:#52d9ed17;border:1px solid #52d9ed35;display:grid;place-items:center;font-size:21px;margin-bottom:17px}.card h3{margin:0 0 9px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:13px}.tag{display:inline-block;margin-top:15px;color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.05em}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}.info-panel{background:linear-gradient(145deg,#10243a,#0a1929);border:1px solid var(--line);border-radius:20px;padding:27px}.info-panel h3{margin-top:0}.ion-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.ion{padding:12px;border-radius:12px;background:#ffffff08;border:1px solid var(--line);display:flex;justify-content:space-between;font-weight:700}.ion small{color:var(--muted);font-weight:500}.notice{border-left:3px solid var(--amber);padding:12px 15px;background:#ffc9780c;color:#d8c5a5;border-radius:0 10px 10px 0;font-size:12px;margin-top:18px}
+.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.control{display:flex;flex-direction:column;gap:8px;margin:15px 0}.control label{font-size:12px;color:var(--muted);font-weight:700}.control select{background:#091727;border:1px solid var(--line);color:var(--text);padding:13px;border-radius:11px;outline:none}.result{padding:19px;border-radius:14px;background:#52d9ed0c;border:1px solid #52d9ed30;margin-top:16px;min-height:105px}.result strong{color:var(--cyan)}.result p{margin:6px 0 0;color:var(--muted);font-size:13px}.result .big{font:700 25px 'Space Grotesk';color:var(--text)}.bar{height:8px;background:#ffffff12;border-radius:99px;overflow:hidden;margin-top:12px}.bar span{display:block;height:100%;width:50%;background:linear-gradient(90deg,var(--cyan),var(--blue));border-radius:99px;transition:width .4s}
+.method{display:flex;gap:15px;padding:17px 0;border-bottom:1px solid var(--line)}.method:last-child{border:0}.method-num{flex:0 0 35px;height:35px;border-radius:11px;background:#52d9ed16;color:var(--cyan);display:grid;place-items:center;font-weight:800}.method h4{margin:0 0 4px}.method p{margin:0;color:var(--muted);font-size:12px}
+.steps{counter-reset:step;display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.step{padding:20px;border:1px solid var(--line);border-radius:16px;background:#ffffff05}.step:before{counter-increment:step;content:"0" counter(step);font:700 22px 'Space Grotesk';color:var(--cyan)}.step h4{margin:12px 0 5px}.step p{font-size:12px;color:var(--muted);margin:0}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px}table{width:100%;border-collapse:collapse;min-width:580px;background:#0d1b2d}th,td{text-align:left;padding:15px 17px;border-bottom:1px solid var(--line);font-size:12px}th{color:var(--cyan);font-size:11px;text-transform:uppercase;letter-spacing:.08em}td{color:#c7d7e7}tr:last-child td{border:0}
+.conclusion{background:linear-gradient(120deg,#102d42,#10203a);border:1px solid #52d9ed30;border-radius:22px;padding:32px;display:grid;grid-template-columns:1fr auto;gap:25px;align-items:center}.conclusion p{color:var(--muted);max-width:760px}.conclusion-mark{font:700 54px 'Space Grotesk';color:var(--cyan);opacity:.8}
+footer{padding:35px 0;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.disclaimer{font-size:11px;color:#8198ae;margin-top:12px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s,transform .65s}.reveal.visible{opacity:1;transform:none}
+@media(max-width:850px){.navlinks{display:none;position:absolute;top:76px;left:0;right:0;padding:20px;background:#091727;flex-direction:column;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.menu-btn{display:block}.nav-cta{display:none}.hero{grid-template-columns:1fr;padding-top:65px;gap:20px}.visual{min-height:340px}.grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.wrap{width:min(100% - 28px,1160px)}.hero{padding:55px 0 45px}.hero h1{font-size:46px}.hero-note{gap:12px}.visual{min-height:300px}.lab-card{padding:18px}.molecule{height:170px}.section{padding:60px 0}.grid,.two-col,.lab-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.conclusion{grid-template-columns:1fr}.conclusion-mark{display:none}.ion-list{grid-template-columns:1fr 1fr}}
+
+.quiz-list{display:grid;gap:13px}.question{padding:19px;border:1px solid var(--line);border-radius:15px;background:#ffffff05}.question h4{margin:0 0 13px;font-size:14px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:9px}.answer{border:1px solid var(--line);background:#0a1929;color:var(--text);border-radius:10px;padding:11px;text-align:left;cursor:pointer;font-size:12px;transition:.2s}.answer:hover{border-color:#52d9ed88;background:#52d9ed0b}.answer.selected{border-color:var(--cyan);background:#52d9ed18}.answer.correct{border-color:var(--green);background:#71e2b115}.answer.wrong{border-color:#ff8e8e;background:#ff8e8e12}.quiz-feedback{font-size:12px;color:var(--muted);margin-top:10px;min-height:18px}.quiz-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px}.score-pill{border:1px solid #52d9ed35;color:var(--cyan);padding:8px 12px;border-radius:99px;font-size:12px;font-weight:800}.game-board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:500px;margin:18px auto}.game-cell{min-height:88px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#132b42,#0a1929);color:var(--text);font:700 20px 'Space Grotesk';cursor:pointer;display:grid;place-items:center;transition:.2s}.game-cell:hover{border-color:var(--cyan);transform:translateY(-2px)}.game-cell.revealed{background:#52d9ed16;border-color:#52d9ed66;color:var(--cyan)}.game-cell.matched{background:#71e2b115;border-color:#71e2b166;color:var(--green);cursor:default}.game-help{font-size:12px;color:var(--muted);text-align:center}.game-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.progress-track{height:7px;border-radius:99px;background:#ffffff12;overflow:hidden;margin-top:10px}.progress-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue));transition:width .25s}
+@media(max-width:600px){.answers{grid-template-columns:1fr}.game-cell{min-height:70px;font-size:17px}}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="wrap nav">
+  <a class="brand" href="#home"><span class="brand-mark">I</span> ION<span style="color:var(--cyan)">LAB</span></a>
+  <nav class="navlinks" id="navlinks"><a href="#about">О проекте</a><a href="#ions">Ионы</a><a href="#analysis">Анализатор</a><a href="#purification">Очистка</a><a href="#quiz">Викторина</a><a href="#game">Мини-игра</a><a href="#results">Результаты</a></nav>
+  <a class="nav-cta" href="#analysis">Открыть лабораторию ↗</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Открыть меню">☰</button>
+ </div>
+</header>
+<main>
+<section class="wrap hero" id="home">
+ <div>
+  <div class="eyebrow"><span class="pulse"></span> школьное научное исследование · химия и экология</div>
+  <h1>Химия воды.<br><span>Чистота почвы.</span></h1>
+  <p>Исследуем растворённые ионы, учимся интерпретировать показатели качества воды и почвы и знакомимся с научными методами удаления нежелательных солевых соединений.</p>
+  <div class="hero-actions"><a class="btn" href="#analysis">Запустить анализатор ↗</a><a class="btn secondary" href="#about">Изучить проект</a></div>
+  <div class="hero-note"><div><strong>02</strong> среды исследования</div><div><strong>05+</strong> групп ионов</div><div><strong>03</strong> подхода к очистке</div></div>
+ </div>
+ <div class="visual">
+  <div class="orb"></div>
+  <div class="lab-card">
+   <div class="lab-top"><span>ION LAB / SYSTEM 01</span><span class="status">● ONLINE</span></div>
+   <div class="molecule">
+    <svg viewBox="0 0 320 210" fill="none" aria-label="Схематическая модель ионов">
+     <circle cx="160" cy="105" r="70" stroke="#52d9ed" stroke-opacity=".18" stroke-dasharray="4 8"/>
+     <path d="M160 105L82 58M160 105L239 55M160 105L238 157M160 105L83 157" stroke="#6e9cff" stroke-width="2" stroke-opacity=".8"/>
+     <circle cx="160" cy="105" r="30" fill="#52d9ed" fill-opacity=".16" stroke="#52d9ed" stroke-width="2"/>
+     <text x="160" y="112" text-anchor="middle" fill="#dffaff" font-size="22" font-weight="700">H₂O</text>
+     <circle cx="82" cy="58" r="20" fill="#6e9cff" fill-opacity=".2" stroke="#6e9cff" stroke-width="2"/><text x="82" y="64" text-anchor="middle" fill="#dce8ff" font-size="15">Na⁺</text>
+     <circle cx="239" cy="55" r="20" fill="#71e2b1" fill-opacity=".16" stroke="#71e2b1" stroke-width="2"/><text x="239" y="61" text-anchor="middle" fill="#d8ffed" font-size="14">Cl⁻</text>
+     <circle cx="238" cy="157" r="20" fill="#6e9cff" fill-opacity=".2" stroke="#6e9cff" stroke-width="2"/><text x="238" y="163" text-anchor="middle" fill="#dce8ff" font-size="13">Ca²⁺</text>
+     <circle cx="83" cy="157" r="20" fill="#71e2b1" fill-opacity=".16" stroke="#71e2b1" stroke-width="2"/><text x="83" y="163" text-anchor="middle" fill="#d8ffed" font-size="13">SO₄²⁻</text>
+    </svg>
+   </div>
+   <div class="lab-bottom"><div class="metric"><small>СРЕДА</small><b>H₂O</b></div><div class="metric"><small>ОБЪЕКТ</small><b>Ионы</b></div><div class="metric"><small>ЦЕЛЬ</small><b>Анализ</b></div></div>
+  </div>
+ </div>
+</section>
+<section class="section" id="about"><div class="wrap">
+ <div class="section-head reveal"><div class="kicker">01 / постановка задачи</div><h2>Зачем изучать ионы?</h2><p>Вода и почва содержат растворённые минеральные вещества. Некоторые ионы необходимы живым организмам, но их избыток или нарушение природного баланса может ухудшать качество воды и состояние почвы.</p></div>
+ <div class="grid">
+  <article class="card reveal"><div class="card-icon">⌕</div><h3>Проблема</h3><p>Повышенное содержание растворимых солей может влиять на вкус и свойства воды, а засоление почвы — затруднять развитие растений.</p><span class="tag">ЭКОЛОГИЯ</span></article>
+  <article class="card reveal"><div class="card-icon">◎</div><h3>Цель исследования</h3><p>Изучить способы обнаружения распространённых ионов в воде и почвенных вытяжках, а также сравнить принципы методов очистки.</p><span class="tag">ХИМИЧЕСКИЙ АНАЛИЗ</span></article>
+  <article class="card reveal"><div class="card-icon">✧</div><h3>Гипотеза</h3><p>Если определить состав и свойства раствора, можно обоснованно подобрать подходящий метод снижения содержания отдельных ионов.</p><span class="tag">НАУЧНЫЙ ПОДХОД</span></article>
+ </div>
+</div></section>
+<section class="section" id="ions"><div class="wrap">
+ <div class="section-head reveal"><div class="kicker">02 / теоретическая основа</div><h2>Какие ионы встречаются?</h2><p>Ионные соединения при растворении в воде могут распадаться на катионы и анионы. Важно учитывать, что наличие иона само по себе не означает загрязнение: значение имеют концентрация, назначение воды и нормативы.</p></div>
+ <div class="two-col">
+  <div class="info-panel reveal"><h3>Катионы <span style="color:var(--cyan)">(+)</span></h3><p class="muted">Положительно заряженные частицы.</p><div class="ion-list"><div class="ion">Na⁺ <small>натрий</small></div><div class="ion">K⁺ <small>калий</small></div><div class="ion">Ca²⁺ <small>кальций</small></div><div class="ion">Mg²⁺ <small>магний</small></div><div class="ion">NH₄⁺ <small>аммоний</small></div></div></div>
+  <div class="info-panel reveal"><h3>Анионы <span style="color:var(--green)">(−)</span></h3><p class="muted">Отрицательно заряженные частицы.</p><div class="ion-list"><div class="ion">Cl⁻ <small>хлорид</small></div><div class="ion">SO₄²⁻ <small>сульфат</small></div><div class="ion">NO₃⁻ <small>нитрат</small></div><div class="ion">HCO₃⁻ <small>гидрокарбонат</small></div><div class="ion">CO₃²⁻ <small>карбонат</small></div></div></div>
+ </div>
+ <div class="notice reveal">Научное уточнение: электропроводность и общая минерализация показывают суммарное присутствие растворённых ионов, но не определяют точный состав. Для идентификации отдельных ионов нужны специальные аналитические методы.</div>
+</div></section>
+<section class="section" id="analysis"><div class="wrap">
+ <div class="section-head reveal"><div class="kicker">03 / интерактивная лаборатория</div><h2>Виртуальный анализатор</h2><p>Выберите тип образца и показатель. Анализатор покажет учебный пример интерпретации. Это демонстрационные данные, а не результат реального измерения.</p></div>
+ <div class="lab-grid">
+  <div class="info-panel reveal">
+   <h3>Параметры образца</h3>
+   <div class="control"><label for="sample">Тип образца</label><select id="sample"><option value="water">Вода</option><option value="soil">Водная вытяжка почвы</option></select></div>
+   <div class="control"><label for="parameter">Исследуемый показатель</label><select id="parameter"><option value="ec">Электропроводность</option><option value="hardness">Жёсткость (Ca²⁺ и Mg²⁺)</option><option value="chloride">Хлориды (Cl⁻)</option><option value="nitrate">Нитраты (NO₃⁻)</option><option value="sulfate">Сульфаты (SO₄²⁻)</option></select></div>
+   <button class="btn" id="analyze">Проанализировать образец ↗</button>
+   <div class="disclaimer">Результат моделируется для обучения. Не используйте его как заключение о безопасности питьевой воды или пригодности почвы.</div>
+  </div>
+  <div class="info-panel reveal"><h3>Результат моделирования</h3><div class="result" id="analysisResult" aria-live="polite"><strong>Ожидание анализа</strong><p>Выберите параметры и нажмите «Проанализировать образец», чтобы увидеть объяснение.</p></div><div class="result" style="background:#ffffff06;border-color:var(--line)"><strong>Как получить достоверные данные?</strong><p>Использовать откалиброванные приборы и подходящие тест-системы, соблюдать инструкцию производителя, записывать единицы измерения и сравнивать результаты с применимыми нормативами.</p></div></div>
+ </div>
+</div></section>
+<section class="section" id="purification"><div class="wrap">
+ <div class="section-head reveal"><div class="kicker">04 / экологические технологии</div><h2>Как можно очищать?</h2><p>Единого способа удаления всех ионов не существует. Метод выбирают в зависимости от состава воды или почвы, концентраций и цели очистки.</p></div>
+ <div class="two-col">
+  <div class="info-panel reveal">
+   <div class="method"><div class="method-num">01</div><div><h4>Ионный обмен</h4><p>Специальные смолы обменивают определённые ионы раствора на другие ионы, закреплённые в материале. Применяется, например, для умягчения воды.</p></div></div>
+   <div class="method"><div class="method-num">02</div><div><h4>Осаждение</h4><p>При подходящих условиях некоторые растворённые ионы превращаются в малорастворимые соединения, которые затем отделяют от жидкости.</p></div></div>
+   <div class="method"><div class="method-num">03</div><div><h4>Мембранные методы</h4><p>Обратный осмос и электродиализ позволяют снижать содержание многих растворённых солей в воде.</p></div></div>
+  </div>
+  <div class="info-panel reveal">
+   <h3>Очистка засолённых почв</h3>
+   <p class="muted">Для почв применяют комплексный подход, учитывающий тип засоления, структуру почвы, качество воды и наличие дренажа.</p>
+   <div class="method"><div class="method-num">A</div><div><h4>Промывка при наличии дренажа</h4><p>Растворимые соли перемещаются водой из корнеобитаемого слоя, а дренаж помогает отводить солевой раствор.</p></div></div>
+   <div class="method"><div class="method-num">B</div><div><h4>Улучшение структуры</h4><p>Для некоторых натриевых почв могут применяться почвенные мелиоранты по результатам анализа и рекомендациям специалистов.</p></div></div>
+   <div class="notice">Промывка без организованного отвода воды может лишь переместить соли в другой слой или вызвать переувлажнение. Реальные мелиоративные работы требуют анализа почвы и профессионального проекта.</div>
+  </div>
+ </div>
+</div></section>
+<section class="section" id="methodology"><div class="wrap">
+ <div class="section-head reveal"><div class="kicker">05 / план исследования</div><h2>От вопроса к выводу</h2><p>Пример последовательности школьной проектной работы.</p></div>
+ <div class="steps">
+  <div class="step reveal"><h4>Изучить теорию</h4><p>Разобрать понятия ионов, электролитов, растворимости и минерализации.</p></div>
+  <div class="step reveal"><h4>Выбрать образцы</h4><p>Определить, какие пробы воды или почвы можно исследовать безопасно и с разрешения учителя.</p></div>
+  <div class="step reveal"><h4>Собрать данные</h4><p>Записать результаты измерений, метод, прибор, единицы и условия исследования.</p></div>
+  <div class="step reveal"><h4>Сравнить методы</h4><p>Объяснить, какой метод подходит для выбранной проблемы и почему.</p></div>
+ </div>
+</div></section>
+
+<section class="section" id="quiz"><div class="wrap">
+ <div class="section-head reveal"><div class="kicker">07 / проверь знания</div><h2>Химическая викторина</h2><p>Ответь на вопросы по теме проекта. Выбирай вариант — сразу увидишь, верно ли рассуждаешь.</p></div>
+ <div class="info-panel reveal">
+  <div class="quiz-footer" style="margin-top:0"><span class="score-pill" id="quizProgress">Вопрос 1 из 5</span><span class="score-pill" id="quizScore">Верных ответов: 0</span></div>
+  <div class="progress-track"><span id="quizBar"></span></div>
+  <div class="quiz-list" id="quizQuestions" style="margin-top:18px"></div>
+  <div class="quiz-footer"><div class="quiz-feedback" id="quizFeedback" aria-live="polite">Выбери один ответ.</div><button class="btn" id="nextQuestion" disabled>Следующий вопрос →</button></div>
+ </div>
+</div></section>
+<section class="section" id="game"><div class="wrap">
+ <div class="section-head reveal"><div class="kicker">08 / мини-игра</div><h2>Собери пары ионов</h2><p>Найди соответствия между формулой и названием иона. Игра тренирует запоминание химических обозначений.</p></div>
+ <div class="info-panel reveal">
+  <div class="quiz-footer" style="margin-top:0"><span class="score-pill" id="gameMoves">Ходы: 0</span><span class="score-pill" id="gamePairs">Найдено пар: 0 / 6</span></div>
+  <div class="game-board" id="gameBoard" aria-label="Поле игры на совпадение карточек"></div>
+  <p class="game-help" id="gameMessage" aria-live="polite">Открой две карточки и найди формулу с её названием.</p>
+  <div class="game-controls"><button class="btn" id="restartGame">Перемешать карточки ↻</button></div>
+ </div>
+</div></section>
+
+<section class="section" id="results"><div class="wrap">
+ <div class="section-head reveal"><div class="kicker">06 / оформление результатов</div><h2>Таблица наблюдений</h2><p>Ниже приведён шаблон для заполнения собственными измерениями. Не выдавайте примерные или виртуальные значения за реальные результаты.</p></div>
+ <div class="table-wrap reveal"><table><thead><tr><th>Образец</th><th>Показатель</th><th>Результат</th><th>Метод</th><th>Вывод</th></tr></thead><tbody><tr><td>Вода №1</td><td>Электропроводность</td><td>Заполнить</td><td>Кондуктометр</td><td>После измерения</td></tr><tr><td>Вода №1</td><td>Жёсткость</td><td>Заполнить</td><td>Тест / титрование</td><td>После измерения</td></tr><tr><td>Почва №1</td><td>Электропроводность вытяжки</td><td>Заполнить</td><td>Кондуктометр</td><td>После измерения</td></tr><tr><td>Почва №1</td><td>pH вытяжки</td><td>Заполнить</td><td>pH-метр / индикатор</td><td>После измерения</td></tr></tbody></table></div>
+ <div class="conclusion reveal" style="margin-top:22px"><div><div class="kicker">ИТОГОВАЯ ИДЕЯ</div><h2 style="font-size:30px;margin:8px 0">Точный анализ — основа правильной очистки.</h2><p>Определение ионного состава помогает понять свойства воды и почвы, оценить возможные экологические проблемы и выбрать обоснованный способ их решения. Эффективность очистки необходимо подтверждать повторным анализом.</p></div><div class="conclusion-mark">ION<br>LAB</div></div>
+</div></section>
+<section class="section" id="sources"><div class="wrap">
+ <div class="section-head reveal"><div class="kicker">09 / источники и материалы</div><h2>Научная основа проекта</h2><p>При подготовке окончательной версии школьной работы рекомендуется указать использованные учебники, лабораторные инструкции и официальные нормативные документы.</p></div>
+ <div class="grid">
+  <article class="card"><div class="card-icon">📘</div><h3>Учебник химии</h3><p>Разделы об электролитической диссоциации, ионах, солях и реакциях ионного обмена.</p></article>
+  <article class="card"><div class="card-icon">🌐</div><h3>ВОЗ — качество питьевой воды</h3><p>Рекомендации и справочная информация о показателях качества питьевой воды.</p><span class="tag"><a href="https://www.who.int/health-topics/drinking-water" target="_blank" rel="noopener">Открыть сайт ВОЗ ↗</a></span></article>
+  <article class="card"><div class="card-icon">🌱</div><h3>FAO — почвы и засоление</h3><p>Материалы о почвенных ресурсах, засолении и устойчивом управлении почвами.</p><span class="tag"><a href="https://www.fao.org/soils-portal/" target="_blank" rel="noopener">Портал FAO ↗</a></span></article>
+ </div>
+</div></section>
+</main>
+<footer><div class="wrap footer-inner"><div><a class="brand" href="#home"><span class="brand-mark">I</span> ION<span style="color:var(--cyan)">LAB</span></a><div class="disclaimer">Учебный сайт школьного исследовательского проекта.</div></div><div>© <span id="year"></span> ION LAB · Химия окружающей среды</div></div></footer>
+<script>
+const menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('navlinks');
+menuBtn.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+document.getElementById('year').textContent=new Date().getFullYear();
+const sample=document.getElementById('sample'),parameter=document.getElementById('parameter'),result=document.getElementById('analysisResult');
+const data={
+ water:{
+  ec:{title:'Электропроводность',value:'Суммарный показатель',text:'Электропроводность связана с общим количеством подвижных ионов в воде. По одному этому параметру нельзя определить, какие именно соли присутствуют.',bar:68},
+  hardness:{title:'Жёсткость воды',value:'Ca²⁺ и Mg²⁺',text:'Жёсткость в основном связана с ионами кальция и магния. Для оценки используют специальные тесты или лабораторные методы.',bar:52},
+  chloride:{title:'Хлорид-ионы',value:'Cl⁻',text:'Хлориды могут присутствовать в природной воде. Их содержание определяют специальными аналитическими методами; электропроводность не является специфическим тестом на хлориды.',bar:42},
+  nitrate:{title:'Нитрат-ионы',value:'NO₃⁻',text:'Нитраты могут попадать в воду из природных и антропогенных источников. Для определения нужны подходящие тест-системы или лабораторный анализ.',bar:35},
+  sulfate:{title:'Сульфат-ионы',value:'SO₄²⁻',text:'Сульфаты — распространённые компоненты природных вод. Их концентрацию определяют отдельным аналитическим методом.',bar:48}
+ },
+ soil:{
+  ec:{title:'Электропроводность вытяжки',value:'Показатель растворимых солей',text:'Электропроводность водной вытяжки помогает оценивать суммарное содержание растворимых солей. Результат зависит от способа приготовления вытяжки.',bar:73},
+  hardness:{title:'Кальций и магний',value:'Ca²⁺ и Mg²⁺',text:'Эти катионы входят в состав почвенного раствора и минеральных соединений. Их соотношение может влиять на свойства почвы.',bar:46},
+  chloride:{title:'Хлорид-ионы',value:'Cl⁻',text:'Хлориды — один из возможных компонентов засолённых почв. Для вывода необходимо измерить концентрацию в подготовленной вытяжке.',bar:58},
+  nitrate:{title:'Нитрат-ионы',value:'NO₃⁻',text:'Нитраты являются источником азота для растений, но избыток может указывать на дисбаланс и создавать риск вымывания в грунтовые воды.',bar:39},
+  sulfate:{title:'Сульфат-ионы',value:'SO₄²⁻',text:'Сульфаты могут присутствовать в почвенном растворе. Их содержание оценивают вместе с другими показателями солевого состава.',bar:51}
+ }
+};
+function analyze(){const d=data[sample.value][parameter.value];result.innerHTML=`<strong>${d.title}</strong><div class="big">${d.value}</div><p>${d.text}</p><div class="bar"><span style="width:${d.bar}%"></span></div><p style="font-size:10px;margin-top:8px">Иллюстративная шкала интерфейса — не измеренное значение и не нормативная оценка.</p>`;}
+document.getElementById('analyze').addEventListener('click',analyze);
+sample.addEventListener('change',()=>{if(sample.value==='soil'&&parameter.value==='hardness'){}});
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// Викторина: вопросы проверяют базовые понятия, а не реальные результаты анализа.
+const quizData=[
+ {q:'Как называются положительно заряженные ионы?',a:['Анионы','Катионы','Молекулы','Атомы'],c:1,why:'Катионы имеют положительный заряд.'},
+ {q:'Какая частица обозначается формулой Cl⁻?',a:['Ион хлора (хлорид)','Ион кальция','Ион натрия','Сульфат-ион'],c:0,why:'Cl⁻ — отрицательно заряженный хлорид-ион.'},
+ {q:'Что показывает электропроводность воды?',a:['Точный вид каждой соли','Только температуру','Суммарное влияние подвижных ионов','Цвет воды'],c:2,why:'Электропроводность зависит от количества и подвижности растворённых ионов, но не определяет их точный состав.'},
+ {q:'Какой метод используют для умягчения воды с помощью специальных смол?',a:['Отстаивание','Ионный обмен','Просеивание','Замораживание'],c:1,why:'Ионообменные смолы способны заменять одни ионы другими.'},
+ {q:'Почему для промывки засолённой почвы важен дренаж?',a:['Чтобы почва стала темнее','Чтобы соли могли отводиться вместе с водой','Чтобы увеличить содержание соли','Чтобы измерить pH'],c:1,why:'Дренаж отводит воду с растворёнными солями из корнеобитаемого слоя.'}
+];
+let quizIndex=0,quizScore=0,quizLocked=false;
+const quizQuestions=document.getElementById('quizQuestions');
+function renderQuestion(){
+ const q=quizData[quizIndex];quizLocked=false;
+ document.getElementById('quizProgress').textContent=`Вопрос ${quizIndex+1} из ${quizData.length}`;
+ document.getElementById('quizScore').textContent=`Верных ответов: ${quizScore}`;
+ document.getElementById('quizBar').style.width=`${quizIndex/quizData.length*100}%`;
+ document.getElementById('quizFeedback').textContent='Выбери один ответ.';
+ document.getElementById('nextQuestion').disabled=true;
+ document.getElementById('nextQuestion').textContent=quizIndex===quizData.length-1?'Посмотреть результат':'Следующий вопрос →';
+ quizQuestions.innerHTML=`<div class="question"><h4>${quizIndex+1}. ${q.q}</h4><div class="answers">${q.a.map((v,i)=>`<button class="answer" data-answer="${i}">${v}</button>`).join('')}</div></div>`;
+ quizQuestions.querySelectorAll('.answer').forEach(btn=>btn.addEventListener('click',()=>{
+  if(quizLocked)return;quizLocked=true;const chosen=Number(btn.dataset.answer);
+  quizQuestions.querySelectorAll('.answer').forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add('correct');if(i===chosen&&chosen!==q.c)b.classList.add('wrong')});
+  if(chosen===q.c)quizScore++;
+  document.getElementById('quizScore').textContent=`Верных ответов: ${quizScore}`;
+  document.getElementById('quizFeedback').textContent=(chosen===q.c?'Верно! ':'Не совсем. ')+q.why;
+  document.getElementById('nextQuestion').disabled=false;
+ }));
+}
+document.getElementById('nextQuestion').addEventListener('click',()=>{
+ if(!quizLocked)return;
+ if(quizIndex<quizData.length-1){quizIndex++;renderQuestion();}
+ else{
+  document.getElementById('quizBar').style.width='100%';
+  document.getElementById('quizProgress').textContent='Викторина завершена';
+  quizQuestions.innerHTML=`<div class="result"><strong>Твой результат</strong><div class="big">${quizScore} из ${quizData.length}</div><p>${quizScore===5?'Отлично! Ты хорошо усвоил(а) основные понятия.':quizScore>=3?'Хороший результат! Повтори объяснения к вопросам, где были ошибки.':'Повтори разделы об ионах и методах очистки, а затем попробуй ещё раз.'}</p></div>`;
+  document.getElementById('quizFeedback').textContent='Можно пройти викторину повторно.';
+  const btn=document.getElementById('nextQuestion');btn.disabled=false;btn.textContent='Пройти ещё раз';
+  btn.onclick=()=>{quizIndex=0;quizScore=0;btn.onclick=null;renderQuestion()};
+ }
+});
+renderQuestion();
+
+// Игра на запоминание формул и названий ионов.
+const ionPairs=[['Na⁺','Натрий'],['Ca²⁺','Кальций'],['Mg²⁺','Магний'],['Cl⁻','Хлорид'],['SO₄²⁻','Сульфат'],['NO₃⁻','Нитрат']];
+let gameDeck=[],firstCard=null,lockBoard=false,moves=0,found=0;
+const gameBoard=document.getElementById('gameBoard');
+function shuffleCards(){
+ gameDeck=ionPairs.flatMap((pair,i)=>pair.map((label,j)=>({id:i,label,side:j})));
+ for(let i=gameDeck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[gameDeck[i],gameDeck[j]]=[gameDeck[j],gameDeck[i]]}
+ firstCard=null;lockBoard=false;moves=0;found=0;renderGame();
+ document.getElementById('gameMessage').textContent='Открой две карточки и найди формулу с её названием.';
+}
+function renderGame(){
+ document.getElementById('gameMoves').textContent=`Ходы: ${moves}`;
+ document.getElementById('gamePairs').textContent=`Найдено пар: ${found} / ${ionPairs.length}`;
+ gameBoard.innerHTML=gameDeck.map((card,i)=>`<button class="game-cell" data-index="${i}" aria-label="Закрытая карточка">?</button>`).join('');
+ gameBoard.querySelectorAll('.game-cell').forEach(btn=>btn.addEventListener('click',()=>flipCard(Number(btn.dataset.index))));
+}
+function flipCard(index){
+ if(lockBoard)return;const card=gameDeck[index],button=gameBoard.querySelector(`[data-index="${index}"]`);
+ if(button.classList.contains('revealed')||button.classList.contains('matched'))return;
+ button.textContent=card.label;button.classList.add('revealed');button.setAttribute('aria-label',card.label);
+ if(!firstCard){firstCard={index,id:card.id};return}
+ moves++;const second={index,id:card.id};lockBoard=true;
+ if(firstCard.id===second.id){
+  [firstCard.index,second.index].forEach(i=>{const el=gameBoard.querySelector(`[data-index="${i}"]`);el.classList.remove('revealed');el.classList.add('matched')});
+  found++;firstCard=null;lockBoard=false;
+  document.getElementById('gameMessage').textContent='Есть совпадение! Отличная работа.';
+  document.getElementById('gamePairs').textContent=`Найдено пар: ${found} / ${ionPairs.length}`;
+  if(found===ionPairs.length)document.getElementById('gameMessage').textContent=`Победа! Все пары найдены за ${moves} ходов. Нажми «Перемешать карточки», чтобы сыграть снова.`;
+ }else{
+  document.getElementById('gameMessage').textContent='Не совпало. Попробуй запомнить карточки.';
+  setTimeout(()=>{
+   [firstCard.index,second.index].forEach(i=>{const el=gameBoard.querySelector(`[data-index="${i}"]`);if(el&&!el.classList.contains('matched')){el.textContent='?';el.classList.remove('revealed');el.setAttribute('aria-label','Закрытая карточка')}});
+   firstCard=null;lockBoard=false;
+  },850);
+ }
+ document.getElementById('gameMoves').textContent=`Ходы: ${moves}`;
+}
+document.getElementById('restartGame').addEventListener('click',shuffleCards);
+shuffleCards();
+
+</script>
+</body>
+</html>
